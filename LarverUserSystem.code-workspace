@@ -1,0 +1,60 @@
+{
+	"folders": [
+		{
+			"path": "."
+		}
+	],
+	"settings": {
+		"terminal.integrated.defaultProfile.windows": "Command Prompt",
+		"terminal.integrated.profiles.windows": {
+			"Command Prompt": {
+				"path": "C:\\Windows\\System32\\cmd.exe",
+				"args": [],
+				"icon": "terminal-cmd"
+			},
+			"PowerShell (Safe)": {
+				"path": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+				"args": [
+					"-NoProfile",
+					"-NoLogo",
+					"-ExecutionPolicy",
+					"Bypass"
+				],
+				"icon": "terminal-powershell"
+			},
+			"PowerShell (Minimal)": {
+				"path": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+				"args": [
+					"-NoProfile",
+					"-NoLogo",
+					"-NonInteractive",
+					"-ExecutionPolicy",
+					"RemoteSigned",
+					"-Command",
+					"Import-Module Microsoft.PowerShell.Management -ErrorAction SilentlyContinue; $Host.UI.RawUI.WindowTitle='PowerShell (Repaired)'"
+				],
+				"icon": "terminal-powershell"
+			},
+			"PowerShell Core (Safe)": {
+				"path": "pwsh.exe",
+				"args": [
+					"-NoProfile",
+					"-NoLogo"
+				],
+				"icon": "terminal-powershell"
+			}
+		},
+		"terminal.integrated.env.windows": {
+			"COMPOSER_DISABLE_XDEBUG_WARN": "1",
+			"PHP_IDE_CONFIG": "serverName=localhost"
+		},
+		"terminal.integrated.automationProfile.windows": {
+			"path": "C:\\Windows\\System32\\cmd.exe",
+			"args": []
+		},
+		"terminal.integrated.splitCwd": "workspaceRoot",
+		"terminal.integrated.windowsEnableConpty": true,
+		"terminal.integrated.enablePersistentSessions": false,
+		"terminal.integrated.showExitAlert": false
+	}
+}

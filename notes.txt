@@ -1,0 +1,58 @@
+Project notes — LaverUserSystem
+
+Overview
+- Purpose: Simple user management (CRUD) using Laravel + MySQL.
+- Primary resources: `User` (name, email, password, role, active flag, timestamps).
+- Authentication: scaffold-ready; optional Breeze/Jetstream recommended.
+
+Contract (brief)
+- Inputs: HTTP requests to `users` routes (GET/POST/PUT/PATCH/DELETE).
+- Outputs: HTML (Blade views) for browser; controller returns redirects or view responses.
+- Error modes: validation errors (handled by Laravel validation), DB errors (throw/handled by exception handler).
+
+Data shape (User payload)
+- id (int)
+- name (string, required)
+- email (string, required, unique)
+- password (string, required for creation)
+- role (string, e.g., "admin"|"user")
+- active (boolean)
+- created_at, updated_at (timestamps)
+
+Endpoints (routes/web.php)
+- GET /users -> index (list)
+- GET /users/create -> form to create
+- POST /users -> store (create)
+- GET /users/{user} -> show
+- GET /users/{user}/edit -> form to edit
+- PUT/PATCH /users/{user} -> update
+- DELETE /users/{user} -> destroy
+
+Edge cases and notes
+- Password handling: passwords are hashed using Laravel's Hash facade. On update, if password left empty we keep the old hashed password.
+- Email uniqueness validated on create and update (ignore current user's email on update).
+- Role: not enforced by DB beyond a string column. For production, use enum or separate roles/permissions tables.
+- Soft deletes: not implemented; can be added via SoftDeletes trait if needed.
+- Mass assignment: `fillable` is set on model.
+
+Suggested tests
+- Feature tests for create, update, delete (happy paths + validation errors)
+- Unit tests for any custom business logic (e.g., role change rules)
+
+Next steps / improvements
+- Add authentication middleware to protect routes
+- Add authorization (gates/policies) to limit who can create/delete users
+- Add pagination and search/filtering on user list
+- Add API routes and API resource controllers for JSON endpoints
+
+DB notes
+- Migration included creates `users` table; run `php artisan migrate`.
+- Provided seeder inserts sample users.
+
+Development tips (Windows PowerShell)
+- Use `php artisan serve` for local dev server
+- Use `php artisan tinker` to interact with the app
+- To refresh DB & seed: `php artisan migrate:fresh --seed`
+
+Contact
+- If you want, I can also add automated tests, CI config, or wire an OAuth2 / social login provider next.
